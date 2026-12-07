@@ -35,8 +35,8 @@ export const handleDryRunOption = () => {
 
   switch (dryRun) {
     case "true":
-      // skip CI check in dry run mode
-      return { dryRun: true, noCi: true };
+      // skip CI check in dry run mode (semantic-release maps ci: false to noCi)
+      return { dryRun: true, ci: false };
 
     case "false":
     default:
